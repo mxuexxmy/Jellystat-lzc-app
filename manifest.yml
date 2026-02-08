@@ -1,0 +1,36 @@
+lzc-sdk-version: "0.1"
+name: Jellystat
+package: xyz.mxue.jellystat
+version: 0.0.1
+description: Jellystat 是一款免费的开源 Jellyfin 统计应用程序
+homepage: https://github.com/CyferShepard/Jellystat
+author: CyferShepard
+application:
+  subdomain: jellystat
+  background_task: false
+  multi_instance: false
+  gpu_accel: false
+  kvm_accel: false
+  usb_accel: false
+  routes:
+    - /=http://jellystat.xyz.mxue.jellystat.lzcapp:3000/
+services:
+  jellystat-db:
+    image: registry.lazycat.cloud/mxuexxmy/library/postgres:4434eed0bfecb39d
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=jellystat
+    binds:
+      - /lzcapp/var/data:/var/lib/postgresql/data
+  jellystat:
+    image: registry.lazycat.cloud/mxuexxmy/cyfershepard/jellystat:d8d766109efedaa4
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=jellystat
+      - POSTGRES_IP=jellystat-db
+      - POSTGRES_PORT=5432
+      - JWT_SECRET=T5K5LOAKw6FdI/bwVjKrFiZxc+WI1utYZeEXYPqU3rk=
+    depends_on:
+      - jellystat-db
+    binds:
+      - /lzcapp/var/backup-data:/app/backend/backup-data

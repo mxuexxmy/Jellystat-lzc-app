@@ -1,0 +1,38 @@
+{
+  "name": "Jellystat",
+  "package": "xyz.mxue.jellystat",
+  "description": "Jellystat 是一款免费的开源 Jellyfin 统计应用程序",
+  "homepage": "https://github.com/CyferShepard/Jellystat",
+  "author": "CyferShepard",
+  "app_features": [],
+  "subdomain": "jellystat",
+  "version": "0.0.1",
+  "iconPath": "icon-w-512.png",
+  "composePath": "docker-compose.yml",
+  "unsupported_platforms": [],
+  "lastRouteType": "from_compose",
+  "port_mappings": {
+    "jellystat_3000_3000": {
+      "use": true,
+      "type": "http",
+      "path": "/",
+      "targetPath": "/"
+    }
+  },
+  "image_postgres_15.2": {
+    "originalImage": "postgres:15.2",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/library/postgres:4434eed0bfecb39d",
+    "timestamp": "2025-04-24T13:19:10.515Z"
+  },
+  "jellystat-db_volume_postgres-data_/var/lib/postgresql/data_action": "emptyDir",
+  "jellystat-db_volume_/var/lib/postgresql/data_location": "app_data",
+  "image_cyfershepard_jellystat_latest": {
+    "originalImage": "cyfershepard/jellystat:latest",
+    "pushTarget": "lazycat",
+    "newImageName": "registry.lazycat.cloud/mxuexxmy/cyfershepard/jellystat:d8d766109efedaa4",
+    "timestamp": "2025-04-24T13:20:50.608Z"
+  },
+  "jellystat_volume_jellystat-backup-data_/app/backend/backup-data_action": "emptyDir",
+  "jellystat_volume_/app/backend/backup-data_location": "app_data"
+}
